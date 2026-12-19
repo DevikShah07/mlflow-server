@@ -4,10 +4,15 @@ from pathlib import Path
 database_url = os.environ["DATABASE_URL"]
 
 # Normalize PostgreSQL connection URL
+database_url = os.environ["DATABASE_URL"]
+
 database_url = database_url.replace(
-    "postgres://", "postgresql://", 1
+    "postgres://", "postgresql+psycopg://", 1
 )
 
+database_url = database_url.replace(
+    "postgresql://", "postgresql+psycopg://", 1
+)
 # Configure persistent authentication storage
 os.umask(0o077)
 
