@@ -1,4 +1,4 @@
-# fly.toml app configuration file generated for mlflow-server on 2026-12-20T06:41:19Z
+# fly.toml app configuration file generated for mlflow-server on 2026-12-20T06:49:04Z
 #
 # See https://docs.fly.io/reference/configuration for information about how to use this file.
 #
@@ -7,13 +7,8 @@ app = 'mlflow-server'
 primary_region = 'iad'
 
 [build]
-  builder = 'paketobuildpacks/builder:base'
-
-[env]
-  PORT = '8080'
-
 [http_service]
-  internal_port = 8080
+  internal_port = 10000
   force_https = true
   auto_stop_machines = 'stop'
   auto_start_machines = true
@@ -21,6 +16,6 @@ primary_region = 'iad'
   processes = ['app']
 
 [[vm]]
-  memory = '256mb'
+  memory = '1gb'
   cpu_kind = 'shared'
   cpus = 1
